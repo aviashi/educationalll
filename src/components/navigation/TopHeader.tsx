@@ -1,4 +1,4 @@
-import { Menu, Search, Zap } from 'lucide-react';
+import { ClipboardCheck, Menu, Search, Zap } from 'lucide-react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { CATEGORIES } from '@/src/data/categories';
 import { EQUIPMENT_DATA } from '@/src/data/equipment';
@@ -16,6 +16,7 @@ export function TopHeader({ onOpenDrawer }: TopHeaderProps) {
 
   const isHome = location.pathname === '/';
   const isCatalog = location.pathname === '/catalog';
+  const isQuiz = location.pathname === '/quiz';
   const activeCategory = searchParams.get('kategori');
 
   return (
@@ -101,6 +102,21 @@ export function TopHeader({ onOpenDrawer }: TopHeaderProps) {
               </Link>
             );
           })}
+
+          <span className="mx-1.5 h-5 w-px bg-[#D3CCC0]" aria-hidden="true" />
+
+          <Link
+            to="/quiz"
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D95D14]',
+              isQuiz
+                ? 'bg-[#D95D14] text-white'
+                : 'text-[#14171A] hover:bg-[#F9EBE2] hover:text-[#B84B0B]'
+            )}
+          >
+            <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+            <span>Kuis</span>
+          </Link>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">

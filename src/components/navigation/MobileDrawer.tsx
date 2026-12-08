@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BookOpen, Home, LayoutGrid, X, Zap } from 'lucide-react';
+import { BookOpen, ClipboardCheck, Home, LayoutGrid, X, Zap } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { DESKTOP_EASE, fastTransition } from '@/src/animations/variants';
@@ -20,6 +20,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
 
   const isHome = location.pathname === '/';
   const isCatalog = location.pathname === '/catalog';
+  const isQuiz = location.pathname === '/quiz';
   const activeCategory = searchParams.get('kategori');
 
   useEffect(() => {
@@ -113,6 +114,20 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
                     <span>Semua Peralatan</span>
                   </span>
                   <span className="font-mono text-xs tabular-nums">{counts.semua}</span>
+                </Link>
+
+                <Link
+                  to="/quiz"
+                  onClick={onClose}
+                  className={cn(
+                    'flex min-h-[44px] items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold transition-colors',
+                    isQuiz
+                      ? 'bg-[#D95D14] text-white'
+                      : 'text-[#14171A] hover:bg-[#F9EBE2] hover:text-[#B84B0B]'
+                  )}
+                >
+                  <ClipboardCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Kuis Evaluasi</span>
                 </Link>
               </nav>
 

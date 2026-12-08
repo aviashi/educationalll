@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ClipboardCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { pageVariants } from '@/src/animations/variants';
@@ -65,6 +65,12 @@ export function HomePage() {
                   <Button variant="accent" size="lg">
                     <span>Jelajahi Katalog ({counts.semua} Alat)</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                </Link>
+                <Link to="/quiz">
+                  <Button variant="default" size="lg">
+                    <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                    <span>Kerjakan Kuis</span>
                   </Button>
                 </Link>
                 <Button
